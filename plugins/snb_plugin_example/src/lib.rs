@@ -38,10 +38,9 @@ fn echo(ctx: &CommandContext) -> anyhow::Result<()> {
 
     // No args → enter session "echo" mode, wait for next message.
     if ctx.args.is_empty() {
-        if let (Some(chat_id), Some(user_id)) = (
-            msg.map(|m| m.chat_id()),
-            msg.and_then(|m| m.sender_id()),
-        ) {
+        if let (Some(chat_id), Some(user_id)) =
+            (msg.map(|m| m.chat_id()), msg.and_then(|m| m.sender_id()))
+        {
             let key = SessionKey::private(chat_id, user_id);
             let sm = bot.get_session_manager();
             sm.append_message(&key, SessionMessage::system("echo"));

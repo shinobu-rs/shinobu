@@ -23,7 +23,10 @@ fn spawn_runs_then_shutdown_drains_and_blocks_further_spawns() {
     let start = std::time::Instant::now();
     while counter.load(Ordering::SeqCst) < 5 {
         if start.elapsed() > Duration::from_secs(5) {
-            panic!("spawned tasks did not run: {}", counter.load(Ordering::SeqCst));
+            panic!(
+                "spawned tasks did not run: {}",
+                counter.load(Ordering::SeqCst)
+            );
         }
         std::thread::sleep(Duration::from_millis(10));
     }
@@ -38,7 +41,11 @@ fn spawn_runs_then_shutdown_drains_and_blocks_further_spawns() {
         post.fetch_add(1, Ordering::SeqCst);
     });
     std::thread::sleep(Duration::from_millis(100));
-    assert_eq!(counter.load(Ordering::SeqCst), 5, "spawn after shutdown must be a no-op");
+    assert_eq!(
+        counter.load(Ordering::SeqCst),
+        5,
+        "spawn after shutdown must be a no-op"
+    );
 
     // shutdown() is idempotent / safe to call again (macro calls it on every unload).
     shutdown();

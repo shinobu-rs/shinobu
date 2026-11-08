@@ -86,7 +86,7 @@ impl DatabaseDriver for SqliteDatabase {
         let conn = self.conn.lock().unwrap();
         let rusqlite_params: Vec<RusqliteValue> = params.iter().map(to_rusqlite_value).collect();
         let mut stmt = conn.prepare(sql)?;
-        let columns: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+        let columns: Vec<String> = stmt.column_names().map(|s| s.to_string()).collect();
         let mut rows = Vec::new();
         let mut query_rows = stmt.query(params_from_iter(rusqlite_params.iter()))?;
         while let Some(sqlite_row) = query_rows.next()? {

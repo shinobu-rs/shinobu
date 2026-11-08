@@ -27,8 +27,8 @@
 //! keep it short.
 
 use std::future::Future;
-use std::sync::{PoisonError, RwLock};
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{PoisonError, RwLock};
 use std::time::Duration;
 
 use tokio::runtime::Runtime;
@@ -108,7 +108,10 @@ pub fn shutdown() {
     SHUTTING_DOWN.store(true, Ordering::Release);
     // Poison-tolerant (see `spawn`): this runs from `destroy_plugin`, where a
     // panic would abort the host past any catch_unwind.
-    let runtime = RUNTIME.write().unwrap_or_else(PoisonError::into_inner).take();
+    let runtime = RUNTIME
+        .write()
+        .unwrap_or_else(PoisonError::into_inner)
+        .take();
     if let Some(runtime) = runtime {
         runtime.shutdown_timeout(SHUTDOWN_TIMEOUT);
     }

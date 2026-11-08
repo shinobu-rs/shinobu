@@ -345,7 +345,10 @@ impl Bot {
         {
             self.logger.debug(
                 "Bot",
-                &format!("ignoring admin-only command '{}' from non-admin", parsed.cmd),
+                &format!(
+                    "ignoring admin-only command '{}' from non-admin",
+                    parsed.cmd
+                ),
             );
             return;
         }
