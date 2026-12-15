@@ -1,6 +1,6 @@
 //! SQLite database driver plugin for the Shinobu bot framework.
 //!
-//! Implements [`DatabaseDriver`](snb_core::database::DatabaseDriver) backed by
+//! Implements [`DatabaseDriver`] backed by
 //! [`rusqlite`] and registers itself so other plugins can use the
 //! [`DatabaseOps`](snb_core::database::DatabaseOps) builder API.
 

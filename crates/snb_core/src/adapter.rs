@@ -6,7 +6,7 @@ use crate::event::Event;
 /// A plugin component that continuously receives external events, running on
 /// a dedicated OS thread spawned by the bot.
 ///
-/// Adapters are written with the [`#[adapter]`](snb_macros::adapter) attribute
+/// Adapters are written with the `snb_macros::adapter` attribute
 /// macro: author an inherent `async fn run(&self, bot: Arc<dyn BotContext>)` and
 /// the macro generates this trait impl, wrapping the body in [`run_async`] so the
 /// tokio runtime is created inside the plugin's own cdylib (independent from the
@@ -49,7 +49,7 @@ pub trait Adapter: Send + Sync {
 /// Run an async closure as an adapter body, creating a dedicated single-threaded
 /// tokio runtime on the current OS thread.
 ///
-/// Used by the [`#[adapter]`](snb_macros::adapter) macro to bridge the authored
+/// Used by the `snb_macros::adapter` macro to bridge the authored
 /// `async fn run` to the synchronous [`Adapter::run`]. Adapters should prefer the
 /// macro over calling this directly.
 ///

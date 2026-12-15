@@ -19,7 +19,6 @@ version = "0.1.4"
 authors = ["kmiit <kmiit@foxmail.com>"]
 license = "GPL-3.0-only"
 readme = "README.md"
-homepage = "https://github.com/shinobu-bfw/shinobu"
 repository = "https://github.com/shinobu-bfw/shinobu"
 edition = "2024"
 rust-version = "1.99.0"

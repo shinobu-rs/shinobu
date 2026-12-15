@@ -223,10 +223,9 @@ fn list_plugins(root: &Path) -> Result<(), String> {
 
     // Print header
     println!(
-        "{:<width_name$}  {:<width_type$}  {}",
+        "{:<width_name$}  {:<width_type$}  \x1b[1mPATH\x1b[0m",
         "\x1b[1mNAME\x1b[0m",
         "\x1b[1mTYPE\x1b[0m",
-        "\x1b[1mPATH\x1b[0m",
         width_name = max_name_len,
         width_type = max_type_len
     );
@@ -596,10 +595,8 @@ fn plugin_name_matches(dir_name: &str, requested: &str) -> bool {
     // Strip common prefixes from dir_name
     let prefixes = ["snb_adapter_", "snb_database_", "snb_plugin_", "snb_"];
     for prefix in prefixes {
-        if let Some(suffix) = dir_name.strip_prefix(prefix) {
-            if suffix == requested {
-                return true;
-            }
+        if dir_name.strip_prefix(prefix) == Some(requested) {
+            return true;
         }
     }
 
@@ -613,15 +610,10 @@ fn plugin_name_matches(dir_name: &str, requested: &str) -> bool {
 
     // Try prefix matching with normalized names
     for prefix in prefixes {
-        if let Some(suffix) = normalized_dir.strip_prefix(prefix) {
-            if suffix == normalized_req {
-                return true;
-            }
-        }
-        if let Some(suffix) = normalized_req.strip_prefix(prefix) {
-            if normalized_dir == suffix {
-                return true;
-            }
+        if normalized_dir.strip_prefix(prefix) == Some(normalized_req.as_str())
+            || normalized_req.strip_prefix(prefix) == Some(normalized_dir.as_str())
+        {
+            return true;
         }
     }
 
@@ -638,10 +630,8 @@ fn plugin_name_matches(dir_name: &str, requested: &str) -> bool {
                 return true;
             }
         }
-        if let Some(base) = requested.strip_suffix(suffix) {
-            if dir_name == base {
-                return true;
-            }
+        if requested.strip_suffix(suffix) == Some(dir_name) {
+            return true;
         }
     }
 

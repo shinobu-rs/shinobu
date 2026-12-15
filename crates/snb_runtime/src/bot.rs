@@ -486,7 +486,7 @@ impl BotContext for Bot {
                     abi,
                     current_plugin_abi
                 );
-                return Err(PluginError::UnsupportedAbi)?;
+                return Err(PluginError::UnsupportedAbi.into());
             }
 
             if abi.minor > current_plugin_abi.minor {
@@ -495,7 +495,7 @@ impl BotContext for Bot {
                     abi,
                     current_plugin_abi
                 );
-                return Err(PluginError::UnsupportedAbi)?;
+                return Err(PluginError::UnsupportedAbi.into());
             }
 
             if abi.minor < current_plugin_abi.minor {
@@ -508,7 +508,7 @@ impl BotContext for Bot {
                         abi,
                         current_plugin_abi
                     );
-                    return Err(PluginError::UnsupportedAbi)?;
+                    return Err(PluginError::UnsupportedAbi.into());
                 }
                 log::warn!(
                     "ABI minor version mismatch: plugin={}, runtime={} (plugin built against older ABI, may miss new features)",
@@ -539,13 +539,13 @@ impl BotContext for Bot {
                 cell.abi_version().major,
                 ffi_abi.major
             );
-            return Err(PluginError::BrokenAbi)?;
+            return Err(PluginError::BrokenAbi.into());
         }
 
         let name = cell.name().to_string();
         if self.get_plugin(&name).is_some() {
             log::error!("plugin '{}' is already loaded; refusing duplicate", name);
-            return Err(PluginError::DuplicatePlugin)?;
+            return Err(PluginError::DuplicatePlugin.into());
         }
 
         self.begin_plugin_load();
@@ -560,7 +560,7 @@ impl BotContext for Bot {
             );
             cell.on_unload();
             self.rollback_plugin_components(&name);
-            return Err(PluginError::ComponentConflict)?;
+            return Err(PluginError::ComponentConflict.into());
         }
 
         self.register_plugin(cell);

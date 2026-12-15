@@ -114,7 +114,7 @@ async fn main() {
     // Graceful shutdown: unload all plugins
     log::info!("Shutting down...");
     for name in bot.list_plugins() {
-        log::info!("Unloading plugin: {}", &name);
+        log::info!("Unloading plugin: {}", name);
         bot.unregister_plugin(&name);
     }
     log::info!("Goodbye.");

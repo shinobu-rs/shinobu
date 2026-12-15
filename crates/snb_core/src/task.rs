@@ -1,7 +1,7 @@
 //! A per-plugin managed runtime for fire-and-forget background async work.
 //!
 //! Plugins must spawn background work here instead of detaching raw OS threads.
-//! Why: the host's unload drain ([`snb_runtime`]'s `unregister_plugin`) waits
+//! Why: the host's unload drain (`snb_runtime`'s `unregister_plugin`) waits
 //! only on the plugin's component `Arc`s and its `PluginCell` before running
 //! `on_unload` and `dlclose`-ing the dylib. A detached thread holds none of
 //! those, so the drain can't see it and would `dlclose` while it still runs
@@ -19,7 +19,7 @@
 //! Residual (accepted tradeoff): [`shutdown`] can only *cancel* tasks at their
 //! await points. A task doing genuinely blocking work (a CPU loop, a blocking
 //! syscall, a subprocess that never yields) is *detached* once
-//! [`SHUTDOWN_TIMEOUT`] elapses, and can then keep running cdylib code past
+//! `SHUTDOWN_TIMEOUT` elapses, and can then keep running cdylib code past
 //! `dlclose` — the very UAF this module prevents for async tasks. This is a
 //! deliberately weaker posture than the host drain (which leaks rather than
 //! unmap): it keeps unload from hanging. So keep spawned work async, and run
@@ -99,7 +99,7 @@ where
 /// Sets the shutting-down flag first (so concurrent/late `spawn`s become
 /// no-ops), then `shutdown_timeout`s the runtime: async tasks are cancelled at
 /// their next await and worker threads are joined, bounded by
-/// [`SHUTDOWN_TIMEOUT`] so unload can never hang. Idempotent and safe to call
+/// `SHUTDOWN_TIMEOUT` so unload can never hang. Idempotent and safe to call
 /// when no runtime was ever created (cheap no-op).
 ///
 /// Host/macro use only — do NOT call from plugin code, and never from inside a

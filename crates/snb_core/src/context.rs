@@ -232,7 +232,7 @@ pub struct PluginHelper {
 }
 
 thread_local! {
-    static CURRENT_PLUGIN: std::cell::RefCell<Option<String>> = std::cell::RefCell::new(None);
+    static CURRENT_PLUGIN: std::cell::RefCell<Option<String>> = const { std::cell::RefCell::new(None) };
 }
 
 /// Set the current plugin name in thread-local storage.
